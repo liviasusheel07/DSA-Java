@@ -1,3 +1,7 @@
+//Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.
+
+Notice that the solution set must not contain duplicate triplets.
+
 //first sort it, to eliminate triplets
 //after sorting the triplets they'll always be unique
 //brute : On^3 by haivnh three loops (for i=0;j+i+1;k=j+1) and then putting if condition to get triplets and then sort them for unique triplets
@@ -91,4 +95,53 @@ class Solution {
         return ans;
     }
 }
+
+
+
+//using hashmap
+
+import java.util.*;
+
+class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+        List<List<Integer>> result = new ArrayList<>();
+        
+        // 1. Sort the input array first
+        Arrays.sort(nums);
+        
+        for (int i = 0; i < nums.length - 2; i++) {
+            // Optimization: If the current number is > 0, no triplets can sum to 0
+            if (nums[i] > 0) {
+                break;
+            }
+            
+            // 2. Skip duplicate values for the first element
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
+            }
+            
+            // 3. Use a HashMap for the Two Sum search
+            Map<Integer, Integer> map = new HashMap<>();
+            
+            for (int j = i + 1; j < nums.length; j++) {
+                int needed = -nums[i] - nums[j];
+                
+                if (map.containsKey(needed)) {
+                    result.add(Arrays.asList(nums[i], needed, nums[j]));
+                    
+                    // 4. Skip duplicate values for the second element to avoid duplicate triplets
+                    while (j + 1 < nums.length && nums[j] == nums[j + 1]) {
+                        j++;
+                    }
+                }
+                
+                // Store current number and its index
+                map.put(nums[j], j);
+            }
+        }
+        
+        return result;
+    }
+}
+
 
