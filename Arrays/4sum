@@ -122,3 +122,8 @@ class Solution {
 
 
 //
+
+Approach	Time Complexity	Auxiliary Space (Extra Memory)	Total Space (Including Output)
+1. Brute Force	O(n⁴)	O(k) (for the HashSet)	O(k)
+2. Hashing (HashSet)	O(n³)	O(n) (for seen + sort stack)	O(n + k)
+3. Two Pointers (Optimal)	O(n³)	O(log n) (Java's Arrays.sort stack)	O(log n + k)
