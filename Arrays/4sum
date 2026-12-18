@@ -1,0 +1,124 @@
+//Given an array nums of n integers, return an array of all the unique quadruplets [nums[a], nums[b], nums[c], nums[d]] such that:
+0 <= a, b, c, d < n
+a, b, c, and d are distinct.
+nums[a] + nums[b] + nums[c] + nums[d] == target
+You may return the answer in any order.
+
+//brute force(4 loops)
+import java.util.*;
+
+class Solution {
+    public List<List<Integer>> fourSum(int[] nums, int target) {
+        Set<List<Integer>> set = new HashSet<>();
+        int n = nums.length;
+
+        for (int a = 0; a < n - 3; a++) {
+            for (int b = a + 1; b < n - 2; b++) {
+                for (int c = b + 1; c < n - 1; c++) {
+                    for (int d = c + 1; d < n; d++) {
+                        // Use long to prevent integer overflow
+                        long sum = (long) nums[a] + nums[b] + nums[c] + nums[d];
+
+                        if (sum == target) {
+                            List<Integer> temp = Arrays.asList(nums[a], nums[b], nums[c], nums[d]);
+                            Collections.sort(temp);
+                            set.add(temp);
+                        }
+                    }
+                }
+            }
+        }
+
+        return new ArrayList<>(set);
+    }
+}
+
+
+//Hashing Approach (3 Loops + HashSet)
+import java.util.*;
+
+class Solution {
+    public List<List<Integer>> fourSum(int[] nums, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(nums);
+        int n = nums.length;
+
+        for (int a = 0; a < n - 3; a++) {
+            if (a > 0 && nums[a] == nums[a - 1]) continue;
+
+            for (int b = a + 1; b < n - 2; b++) {
+                if (b > a + 1 && nums[b] == nums[b - 1]) continue;
+
+                Set<Long> seen = new HashSet<>();
+
+                for (int c = b + 1; c < n; c++) {
+                    long needed = (long) target - nums[a] - nums[b] - nums[c];
+
+                    if (seen.contains(needed)) {
+                        ans.add(Arrays.asList(nums[a], nums[b], (int) needed, nums[c]));
+
+                        // Skip duplicates for the 3rd number
+                        while (c + 1 < n && nums[c] == nums[c + 1]) {
+                            c++;
+                        }
+                    }
+
+                    seen.add((long) nums[c]);
+                }
+            }
+        }
+
+        return ans;
+    }
+}
+
+
+//Optimal Approach (Sorting + Two Pointers)
+
+import java.util.*;
+
+class Solution {
+    public List<List<Integer>> fourSum(int[] nums, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(nums);
+        int n = nums.length;
+
+        for (int a = 0; a < n - 3; a++) {
+            // Skip duplicate 1st numbers
+            if (a > 0 && nums[a] == nums[a - 1]) continue;
+
+            for (int b = a + 1; b < n - 2; b++) {
+                // Skip duplicate 2nd numbers
+                if (b > a + 1 && nums[b] == nums[b - 1]) continue;
+
+                int left = b + 1;
+                int right = n - 1;
+
+                while (left < right) {
+                    long sum = (long) nums[a] + nums[b] + nums[left] + nums[right];
+
+                    if (sum == target) {
+                        ans.add(Arrays.asList(nums[a], nums[b], nums[left], nums[right]));
+
+                        // Skip duplicate 3rd and 4th numbers
+                        while (left < right && nums[left] == nums[left + 1]) left++;
+                        while (left < right && nums[right] == nums[right - 1]) right--;
+
+                        left++;
+                        right--;
+                    } else if (sum < target) {
+                        left++;
+                    } else {
+                        right--;
+                    }
+                }
+            }
+        }
+
+        return ans;
+    }
+}
+
+
+
+//
